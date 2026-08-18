@@ -13,21 +13,19 @@ m_noise = [Re;Re;Re;Re;0.0001*Re;0.0001*Re;0.0001*Re];
 % Sampling time
 Ts = 0.1; % [s]
 
-%%%Get Earth Parameters for orbit
-planet
-
-%%%Cubesat parameters
-global m invI I
-m = 2.6; %%mass in kilograms
-inertia
+%%%Shared FINCH parameters (single source of truth at repo root)
+addpath(fullfile(fileparts(mfilename('fullpath')), '..'));
+params = finch_params;
+R = params.earth.R;
+mu = params.earth.mu;
 
 %%%Initial Conditions Position and Velocity
-altitude = 408*1000; %%meters
+altitude = params.orbit.altitude; %%meters
 x0 = R + altitude;
 y0 = 0;
 z0 = 0; 
 xdot0 = 0;
-inclination = deg2rad(56);
+inclination = params.orbit.inclination;
 semi_major = norm([x0;y0;z0]); %%Orbit Radius for circular orbit
 vcircular = sqrt(mu/semi_major); %%Orbital Speed from Vis-Viva Equation with a=r
 ydot0 = vcircular*cos(inclination);
@@ -56,7 +54,7 @@ tfinal = period*number_of_orbits;
 tspan = [0,tfinal];
 
 %%%This is where we integrate the equations of motion
-[tout,stateout] = ode45(@Satellite,tspan,stateinitial);
+[tout,stateout] = ode45(@(t,state) Satellite(t,state,params),tspan,stateinitial);
 %{
 %%%Convert state to kilometers
 stateout(:,1:6) = stateout(:,1:6)/1000;

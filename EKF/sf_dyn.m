@@ -113,12 +113,10 @@ ts  = [0 0];
 %=============================================================================
 %
 function sys=mdlDerivatives(t,x,u)
-%%%Moments of Inertia Cubesat
-Ix = 0.9;
-Iy = 0.9;
-Iz = 0.3;
-I = [Ix,0,0;0,Iy,0;0,0,Iz]; %%kg-m^2
-invI = inv(I);
+%%%Moments of Inertia Cubesat (shared parameters; main.m puts repo root on path)
+params = finch_params;
+I = params.sc.I;
+invI = params.sc.invI;
 
 %%select states
 q0123 = x(1:4);

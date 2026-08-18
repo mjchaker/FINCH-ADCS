@@ -1,12 +1,10 @@
 function x = myStateTransitionFcn(state)
 %%genericState = [q0123_0;p0;q0;r0];
 Ts = 0.1;
-%%%Moments of Inertia Cubesat
-Ix = 0.9;
-Iy = 0.9;
-Iz = 0.3;
-I = [Ix,0,0;0,Iy,0;0,0,Iz]; %%kg-m^2
-invI = inv(I);
+%%%Moments of Inertia Cubesat (shared parameters; main.m puts repo root on path)
+params = finch_params;
+I = params.sc.I;
+invI = params.sc.invI;
 %%select states
 q0123 = state(1:4);
 p = state(5);

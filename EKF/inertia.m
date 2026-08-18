@@ -1,6 +1,8 @@
-%%%Moments of Inertia Cubesat
-Ix = 0.9;
-Iy = 0.9;
-Iz = 0.3;
-I = [Ix,0,0;0,Iy,0;0,0,Iz]; %%kg-m^2
-invI = inv(I);
+%%%Moments of Inertia Cubesat — values now live in finch_params.m at the
+%%%repo root. This script is kept so existing callers still get I, invI in
+%%%the workspace.
+addpath(fullfile(fileparts(mfilename('fullpath')), '..'));
+finchp = finch_params;
+I = finchp.sc.I;       %%kg-m^2
+invI = finchp.sc.invI;
+clear finchp

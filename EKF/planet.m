@@ -1,6 +1,10 @@
-%%%% This will define all of our planet parameters
-
-R = 6.371e6; %%radius of earth inmeters
-M = 5.972e24; %%mass of earth kg
-G = 6.67e-11; %%%universal gravitational constant in SI units
-mu = G*M; %%gravitational constant with respect to the main body 
+%%%% Planet parameters — values now live in finch_params.m at the repo root.
+%%%% This script is kept so existing callers still get R, M, G, mu in the
+%%%% workspace.
+addpath(fullfile(fileparts(mfilename('fullpath')), '..'));
+finchp = finch_params;
+R = finchp.earth.R;   %%radius of earth in meters
+M = finchp.earth.M;   %%mass of earth kg
+G = finchp.earth.G;   %%%universal gravitational constant in SI units
+mu = finchp.earth.mu; %%gravitational constant with respect to the main body
+clear finchp

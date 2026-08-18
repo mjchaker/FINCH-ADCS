@@ -1,6 +1,7 @@
-function dstatedt = Satellite(t,state)
+function dstatedt = Satellite(t,state,params)
 %%genericState = [q0123;p;q;r];
-global m invI I
+I = params.sc.I;
+invI = params.sc.invI;
 
 %%select states
 q0123 = state(1:4);
